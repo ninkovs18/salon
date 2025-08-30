@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prijava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  </head>
+  <body>
+    <header class="glavni-header">
+      <div class="logo">
+        <span>Briago</span>
+      </div>
+      <button class="menu-btn" aria-label="Meni">
+        &#9776;
+        <!-- ovo je hamburger ikonica -->
+      </button>
+      <nav class="navigacija" id="navigacija">
+        <ul>
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="rezervacija.html">Rezerviši</a></li>
+          <li><a href="termini.html">Moji Termini</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li id="logout-nav-item" style="display: none">
+            <a id="logout-btn">Odjavi se</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h2 class="login-title">Prijavi se</h2>
+      <form id="login-form" class="login-form">
+        <label for="username">Korisničko ime</label>
+        <input type="text" id="username" name="username" required />
+
+        <label for="password">Lozinka</label>
+        <input type="password" id="password" name="password" required />
+
+        <button type="submit">Prijavi se</button>
+      </form>
+      <p id="login-error" class="login-error" style="display: none"></p>
+    </main>
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

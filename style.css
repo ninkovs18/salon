@@ -1,0 +1,825 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #b2d8d8;
+  color: #112a46;
+}
+.glavni-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: #008080;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.menu-btn {
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.navigacija {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  background-color: #008080;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 0.5rem 0;
+  z-index: 1001;
+}
+
+.navigacija ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navigacija li a {
+  display: block;
+  padding: 0.5rem 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navigacija li a:hover {
+  background-color: #004d4d;
+  border-radius: 4px;
+}
+
+.title-resevration {
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hero {
+  background-image: url("./img/sisanje.jpg");
+  background-size: cover;
+  background-position: center;
+  height: 600px;
+  display: flex;
+  align-items: flex-end;
+  color: white;
+  position: relative;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+}
+
+.hero-overlay {
+  width: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent);
+  padding: 1rem;
+}
+
+button.btn {
+  all: unset;
+  display: inline-block;
+  background-color: #008080;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.scroll-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.scroll-list button {
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 10px;
+}
+
+.grid-list button {
+  padding: 10px;
+  background: transparent;
+  outline: none;
+  border: none;
+  color: #008080;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.grid-list button:disabled {
+  color: rgba(0, 0, 0, 29%);
+  cursor: not-allowed;
+}
+
+.grid-list button.selektovan {
+  color: #fff;
+  background-color: #008080;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.25rem 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+button {
+  cursor: pointer;
+}
+
+.kalendar-container h2 {
+  font-size: 20px;
+  font-weight: 500;
+  padding-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.kalendar {
+  text-align: center;
+  background-color: #fff;
+  border-radius: 10px;
+  padding-bottom: 20px;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+}
+
+.kalendar-tabela {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.kalendar-tabela .dan {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#kalendar-dani {
+  display: contents;
+}
+
+.mesec-navigacija {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.mesec-navigacija h3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.mesec-navigacija button {
+  background: #008080;
+  color: #fff;
+  border: none;
+  border-radius: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s;
+}
+
+.mesec-navigacija button:hover {
+  background-color: #008080da;
+}
+
+.mesec-navigacija button:focus {
+  background: #008080;
+}
+#termin,
+#usluga {
+  scroll-margin-top: 80px; /* prilagodi visini svog headera */
+}
+
+.termini {
+  text-align: center;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+}
+
+.termini button {
+  padding: 0.75rem;
+  background: transparent;
+  outline: none;
+  border: none;
+}
+
+.termini button.selektovan {
+  color: #fff;
+  background-color: #008080;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.termini-container h2 {
+  font-size: 20px;
+  font-weight: 500;
+  padding-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+#usluge {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.usluge-container h2 {
+  font-size: 20px;
+  font-weight: 500;
+  padding-left: 1rem;
+}
+
+.usluga-kartica {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.usluga-slika {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.usluga-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  background-color: #fff;
+}
+
+.usluga-naziv {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #112a46;
+}
+
+.usluga-cena {
+  font-size: 1rem;
+  color: #112a46ab;
+  margin-bottom: 16px;
+}
+
+.usluga-footer {
+  margin-top: auto;
+}
+
+.usluga-dugme {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  background-color: #008080;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.otkazi-dugme {
+  float: right;
+  padding: 10px 15px;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background-color: #112a46;
+  border-radius: 10px;
+  transition: all 0.3s;
+  margin-top: 30px;
+}
+
+.usluga-dugme:hover {
+  background-color: #008080da;
+}
+
+.moji-termini {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#lista-termina {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.termin-kartica {
+  width: 250px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.termin-datum {
+  font-weight: 300;
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #112a46;
+}
+
+.termin-dan {
+  font-weight: 500;
+  font-size: 24px;
+  color: #112a46;
+  margin-bottom: 4px;
+}
+
+.termin-vreme {
+  font-weight: 300;
+  font-size: 24px;
+  color: #112a46;
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form label {
+  font-weight: 500;
+}
+
+.login-form input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.login-form button {
+  padding: 10px;
+  background-color: #008080;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-form button:hover {
+  background-color: #008080da;
+}
+
+.login-error {
+  color: #d60000;
+  background-color: #ffe5e5;
+  border: 1px solid #ffaaaa;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.profil-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 30px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+}
+.profil-podatak {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.podatak {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+.vrednost {
+  display: block;
+  font-size: 18px;
+  font-weight: 300;
+}
+#promeni-broj {
+  padding: 10px 20px;
+  width: fit-content;
+  background-color: #008080;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#promeni-broj:hover {
+  background-color: #008080da;
+}
+#promeni-sifru {
+  width: fit-content;
+  padding: 10px 20px;
+  background-color: #008080;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#promeni-sifru:hover {
+  background-color: #008080da;
+}
+
+#odustani-dugme {
+  padding: 10px 15px;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background-color: #112a46;
+  border-radius: 10px;
+  transition: all 0.3s;
+  margin-top: 30px;
+}
+
+#potvrdi-sifru {
+  width: 103px;
+  background: #008080;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+#otkazi-sifru {
+  width: 103px;
+  background: #112a46;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+@media (max-width: 362px) {
+  .container {
+    padding: 10px;
+  }
+}
+
+/* Desktop prilagođavanje */
+@media (min-width: 768px) {
+  .container {
+    max-width: 700px;
+    margin: auto;
+  }
+
+  .glavni-header {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .title-resevration {
+    font-size: 36px;
+  }
+
+  #usluge {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #lista-termina {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navigacija {
+    display: block !important;
+    position: static;
+    background: none;
+    box-shadow: none;
+  }
+
+  .navigacija ul {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .navigacija li a:hover {
+    background: none;
+    text-decoration: underline;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+}
+
+#rezervacija-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#profil-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#profil-modal.modal-skriven {
+  display: none;
+}
+
+#profil-sifra-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#profil-sifra-modal.modal-skriven {
+  display: none;
+}
+
+#rezultat-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 20px;
+  border: 4px solid #ccc;
+  border-top: 4px solid #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#rezultat-poruka {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+#zatvori-rezultat {
+  padding: 10px 20px;
+  background-color: #008080;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0 auto;
+}
+
+.modal-sadrzaj {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  width: 300px;
+  max-width: 90%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.modal-sadrzaj h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-dugmad {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+#rezultat-modal.modal-skriven {
+  display: none;
+}
+#rezervacija-modal.modal-skriven {
+  display: none;
+}
+#otkazi-modal.modal-skriven {
+  display: none;
+}
+
+.details {
+  width: 100%;
+  display: flex;
+  margin-bottom: 80px;
+}
+.service {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service .name {
+  font-size: 20px;
+  font-weight: 500;
+}
+.service .price {
+  font-weight: 300;
+}
+
+.reservation {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.reservation .date,
+.reservation .day,
+.reservation .time {
+  font-weight: 300;
+}
+
+#potvrdi-rezervaciju {
+  width: 103px;
+  background: #008080;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+#otkazi-rezervaciju {
+  width: 103px;
+  background: #112a46;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+#otkazi-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#potvrdi-otkazivanje {
+  width: 103px;
+  background: #008080;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+#otkazi-otkazivanje {
+  width: 103px;
+  background: #112a46;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: 18px;
+  font-weight: 400;
+}

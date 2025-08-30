@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prijava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="auth.js"></script>
+  </head>
+  <body>
+    <header class="glavni-header">
+      <div class="logo">
+        <span>Briago</span>
+      </div>
+      <button class="menu-btn" aria-label="Meni">
+        &#9776;
+        <!-- ovo je hamburger ikonica -->
+      </button>
+      <nav class="navigacija" id="navigacija">
+        <ul>
+          <li><a href="index.html">Početna</a></li>
+          <li><a href="rezervacija.html">Rezerviši</a></li>
+          <li><a href="termini.html">Moji Termini</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li id="logout-nav-item" style="display: none">
+            <a id="logout-btn">Odjavi se</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 class="title-resevration">Moj Profil</h1>
+      <section class="profil-container">
+        <div>
+          <span class="podatak">Ime</span>
+          <span id="ime-vrednost" class="vrednost"></span>
+        </div>
+        <div>
+          <span class="podatak">Prezime</span>
+          <span id="prezime-vrednost" class="vrednost"></span>
+        </div>
+        <div>
+          <span class="podatak">Korisničko ime</span>
+          <span id="username-vrednost" class="vrednost"></span>
+        </div>
+        <div>
+          <span class="podatak">Broj tel.</span>
+          <span id="telefon-vrednost" class="vrednost"></span>
+        </div>
+        <button id="promeni-broj">Promeni broj</button>
+        <button id="promeni-sifru">Promeni šifru</button>
+      </section>
+    </main>
+    <div id="profil-modal" class="modal-skriven">
+      <div class="modal-sadrzaj">
+        <h3>Promena broja telefona</h3>
+        <p id="login-error" class="login-error" style="display: none"></p>
+        <form>
+          <label for="novi-broj">Novi broj</label>
+          <input type="text" id="novi-broj" />
+          <div class="modal-dugmad">
+            <button id="potvrdi-rezervaciju">Potvrdi</button>
+            <button id="otkazi-rezervaciju">Odustani</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="profil-sifra-modal" class="modal-skriven">
+      <div class="modal-sadrzaj">
+        <h3>Promena šifre</h3>
+        <p id="login-error" class="login-error" style="display: none"></p>
+        <form>
+          <label for="stara-sifra">Trenutna šifra</label>
+          <input type="password" id="stara-sifra" />
+          <label for="nova-sifra">Nova šifra</label>
+          <input type="password" id="nova-sifra" />
+          <div class="modal-dugmad">
+            <button id="potvrdi-sifru">Potvrdi</button>
+            <button id="otkazi-sifru">Odustani</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="rezultat-modal" class="modal-skriven">
+      <div class="modal-sadrzaj">
+        <div id="spinner" class="spinner"></div>
+        <p id="rezultat-poruka">Obrađujem...</p>
+        <button id="zatvori-rezultat" style="display: none">Zatvori</button>
+      </div>
+    </div>
+    <script src="config.js"></script>
+    <script src="main.js"></script>
+    <script src="profil.js"></script>
+  </body>
+</html>

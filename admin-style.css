@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #b2d8d8;
+  color: #112a46;
+}
+.glavni-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: #008080;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -webkit-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.75);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.menu-btn {
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.navigacija {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  background-color: #008080;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 0.5rem 0;
+  z-index: 1001;
+}
+
+.navigacija ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navigacija li a {
+  display: block;
+  padding: 0.5rem 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navigacija li a:hover {
+  background-color: #004d4d;
+  border-radius: 4px;
+}
+
+.title-resevration {
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+}
+
+#calendar {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 362px) {
+  .container {
+    padding: 10px;
+  }
+}
+
+/* Desktop prilagođavanje */
+@media (min-width: 768px) {
+  .container {
+    max-width: 1200px;
+    padding: 10px;
+    margin: auto;
+  }
+
+  .glavni-header {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .title-resevration {
+    font-size: 36px;
+  }
+
+  .navigacija {
+    display: block !important;
+    position: static;
+    background: none;
+    box-shadow: none;
+  }
+
+  .navigacija ul {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .navigacija li a:hover {
+    background: none;
+    text-decoration: underline;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+}
